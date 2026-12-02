@@ -1,5 +1,9 @@
+# Import Necessary Packages
 import tkinter as tk
+import serpapi
 from tkinter import messagebox, simpledialog
+
+# Creating the UI and defining certain settings
 window = tk.Tk()
 window.title("Amazon Price Challenge")
 window.geometry("900x600")
@@ -8,6 +12,8 @@ window.configure(bg="#101B3B")
 game_frame = tk.Frame(window, bg="#101B3B")
 game_frame.place(relx=0.5, rely=0.5, anchor="center")
 window.bind("<Escape>", lambda event: window.attributes("-fullscreen", False))
+
+
 team1_score = 0
 team2_score = 0
 current_team = 1
@@ -28,6 +34,26 @@ def calculate_points(actual_price, guess, points):
         return points
     else:
         return 0
+
+
+# Creating a callable scrape Amazon function which takes the string that you are searching & sort low -> high or high -> low
+def scrape_amazon(search_string, category):
+    client = serpapi.Client(api_key="6cd46d5c7adb792cae2512cd0fc0da184c3a5657504b62e3b23fd293bc7fe106")
+    
+    if category == 'low':
+        category = 'price-asc-rank' # Setting the sort in API's terms
+    else:
+        category = 'price-desc-rank' # Setting the sort in API's terms
+
+    results = client.search({
+    "engine": "amazon",
+    "k": f"{search_string}",
+    "amazon_domain": "amazon.com",
+    "s": f"{category}"
+    })
+    organic_results = results["organic_results"]
+
+    
 def check_winner():
     if team1_score > team2_score:
         messagebox.showinfo("Game Over", "Team 1 Wins!")
@@ -35,6 +61,9 @@ def check_winner():
         messagebox.showinfo("Game Over", "Team 2 Wins!")
     else:
         messagebox.showinfo("Game Over", "It's a Tie!")
+
+
+
 def select_points(points):
     global team1_score, team2_score, current_team
     product = simpledialog.askstring("Product Search", "Enter a product:")
