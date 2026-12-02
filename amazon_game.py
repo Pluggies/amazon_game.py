@@ -104,6 +104,10 @@ def select_points(points):
     if all(button["state"] == "disabled" for button in buttons.values()):
         turn_label.config(text="GAME OVER")
         check_winner()
+
+
+
+# Code to create the game, attach it's interactions and get it functioning
 heading = tk.Label(window, text="AMAZON PRICE CHALLENGE", font=("Arial", 40, "bold"), fg="#F5C85B", bg="#101B3B")
 heading.pack(pady=30)
 category = tk.Label(window, text="CLOSEST PRICE WITHOUT GOING OVER", font=("Arial", 30, "bold"),  fg="white", bg="#101B3B")
