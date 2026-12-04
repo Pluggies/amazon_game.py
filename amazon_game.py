@@ -52,6 +52,11 @@ def scrape_amazon(search_string, category):
     "s": f"{category}"
     })
     organic_results = results["organic_results"]
+    item = organic_results[0]
+    string_price = item['price']
+    float_price = item['extracted_price']
+    product_link = item['link_clean']
+    return string_price, float_price, product_link
 
     
 def check_winner():
