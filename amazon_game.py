@@ -36,7 +36,7 @@ def calculate_points(actual_price, guess, points):
         return 0
 
 
-# Creating a callable scrape Amazon function which takes the string that you are searching & sort low -> high or high -> low
+# Creating a callable Scrape Amazon function which takes the string that you are searching & sort low -> high or high -> low
 def scrape_amazon(search_string, category):
     client = serpapi.Client(api_key="6cd46d5c7adb792cae2512cd0fc0da184c3a5657504b62e3b23fd293bc7fe106")
     
