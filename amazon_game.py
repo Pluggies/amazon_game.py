@@ -139,7 +139,7 @@ window.bind("<Escape>", lambda event: window.attributes("-fullscreen", False))
 
 heading = tk.Label(window, text="AMAZON PRICE CHALLENGE", font=("Arial", 40, "bold"), fg=GOLD, bg=BG)
 heading.pack(pady=(20, 5))
-rules = tk.Label(window, text="CLOSEST PRICE WITHIN YOUR CHOSEN RANGE", font=("Arial", 24, "bold"), fg="white", bg=BG)
+rules = tk.Label(window, text="CLOSEST PRICE WITHOUT GOING OVER", font=("Arial", 24, "bold"), fg="white", bg=BG)
 rules.pack(pady=(0, 10))
 
 # Instructions panel
@@ -148,8 +148,8 @@ instructions_frame.pack(pady=10, padx=35, fill="x")
 instructions_heading = tk.Label(instructions_frame,text="HOW TO PLAY", font=("Arial", 18, "bold"),fg=GOLD,bg="#19294E")
 instructions_heading.pack(pady=(15,8))
 instructions = tk.Label(instructions_frame, text="Step 1: Choose a category and point value.\n"
-                        "Step 2: Pick a product and guess the price within your chosen range.\n"
-                        "Higher points require a narrower price range!", font=("Arial", 14), fg="white", bg="#19294E", justify="center")
+                        "Step 2: Pick a product and guess the price within the selected range without exceeding the actual price.\n"
+                        "Higher points require a narrower margin of error!", font=("Arial", 14), fg="white", bg="#19294E", justify="center")
 instructions.pack(pady=(0,15))
 
 
@@ -184,7 +184,7 @@ tk.Label(board, text="ANSWER MUST\nBE WITHIN:", font=("Arial", 16, "bold"), fg="
     row=0, column=0, padx=10, pady=(0, 10))
 for row, points in enumerate(POINT_VALUES, start=1):
     margin = 1 - MIN_GUESS_RATIO[points]
-    tk.Label(board, text=f"±{margin:.0%}", font=("Arial", 20, "bold"), fg="white", bg=BG, width=12).grid(
+    tk.Label(board, text=f"{margin:.0%}", font=("Arial", 20, "bold"), fg="white", bg=BG, width=12).grid(
         row=row, column=0, padx=10, pady=4, sticky="nsew")
 
 for col, (category, header) in enumerate(CATEGORIES.items(), start=1):
