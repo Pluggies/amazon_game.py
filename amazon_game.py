@@ -75,7 +75,7 @@ def next_turn():
 
 
 def select_question(category, points):
-    product = simpledialog.askstring("Product Search", "Enter a product:")
+    product = simpledialog.askstring("Product Search", "Please enter a product:")
     if not product or not product.strip():
         return
     product = product.strip()
@@ -106,7 +106,7 @@ def select_question(category, points):
 
     earned_points = calculate_points(actual_price, guess, points)
     scores[current_team] += earned_points
-    score_labels[current_team].config(text=f"Team {current_team}: {scores[current_team]}")
+    score_labels[current_team].config(text=str(scores[current_team]))
 
     if len(title) > 90:
         title = title[:90] + "..."
@@ -121,7 +121,7 @@ def select_question(category, points):
     if open_listing and link:
         webbrowser.open(link)
 
-    buttons[(category, points)].config(state="disabled", text="")  # blank out the used tile
+    buttons[(category, points)].config(state="disabled", bg="#808080", disabledforeground="#D3D3D3")  
     if all(button["state"] == "disabled" for button in buttons.values()):
         turn_label.config(text="GAME OVER")
         check_winner()
@@ -139,22 +139,39 @@ window.bind("<Escape>", lambda event: window.attributes("-fullscreen", False))
 
 heading = tk.Label(window, text="AMAZON PRICE CHALLENGE", font=("Arial", 40, "bold"), fg=GOLD, bg=BG)
 heading.pack(pady=(20, 5))
-rules = tk.Label(window, text="CLOSEST PRICE WITHOUT GOING OVER", font=("Arial", 24, "bold"), fg="white", bg=BG)
+rules = tk.Label(window, text="CLOSEST PRICE WITHIN YOUR CHOSEN RANGE", font=("Arial", 24, "bold"), fg="white", bg=BG)
 rules.pack(pady=(0, 10))
+
+# Instructions panel
+instructions_frame = tk.Frame(window, bg= "#19294E", highlightbackground=GOLD, highlightthickness=1)
+instructions_frame.pack(pady=10, padx=35, fill="x")
+instructions_heading = tk.Label(instructions_frame,text="HOW TO PLAY", font=("Arial", 18, "bold"),fg=GOLD,bg="#19294E")
+instructions_heading.pack(pady=(15,8))
+instructions = tk.Label(instructions_frame, text="Step 1: Choose a category and point value.\n"
+                        "Step 2: Pick a product and guess the price within your chosen range.\n"
+                        "Higher points require a narrower price range!", font=("Arial", 14), fg="white", bg="#19294E", justify="center")
+instructions.pack(pady=(0,15))
+
 
 # Packed under the title (instead of placed dead-center) so the taller board can't overlap it
 game_frame = tk.Frame(window, bg=BG)
-game_frame.pack(expand=True)
+game_frame.pack(pady=5)
 
 score_frame = tk.Frame(game_frame, bg=BG)
 score_frame.pack(pady=10)
 score_labels = {}
 for team in (1, 2):
-    score_labels[team] = tk.Label(score_frame, text=f"Team {team}: {scores[team]}", font=("Arial", 18),
-                                  fg=GOLD, bg=TILE_BG, padx=35, pady=12)
-    score_labels[team].pack(side="left", padx=70)
+    team_frame = tk.Frame(score_frame, bg=TILE_BG)
+    team_frame.pack(side="left", padx=30)
 
-turn_label = tk.Label(game_frame, text=f"Team {current_team}'s Turn", font=("Arial", 18, "bold"), fg="white", bg=BG)
+    tk.Label(team_frame,text=f"TEAM {team}",font=("Arial", 16, "bold"),fg="white", bg=TILE_BG, width=12).pack(padx=15, pady=(10,0))
+
+    score_labels[team] = tk.Label(team_frame, text=str(scores[team]), font=("Bahnschrift", 18, "bold"), fg=GOLD, bg=TILE_BG)
+    score_labels[team].pack() #side="left", padx=70
+
+    tk.Label(team_frame,text="POINTS",font=("Arial", 11), fg="#c2cde2",bg=TILE_BG).pack(pady=(0,10))
+
+turn_label = tk.Label(game_frame, text=f"Team {current_team}'s Turn", font=("Impact", 26, "bold"), fg="white", bg=BG)
 turn_label.pack(pady=8)
 
 # The Jeopardy board: one column per category, one row per point value
@@ -167,7 +184,7 @@ tk.Label(board, text="ANSWER MUST\nBE WITHIN:", font=("Arial", 16, "bold"), fg="
     row=0, column=0, padx=10, pady=(0, 10))
 for row, points in enumerate(POINT_VALUES, start=1):
     margin = 1 - MIN_GUESS_RATIO[points]
-    tk.Label(board, text=f"{margin:.0%}", font=("Arial", 20, "bold"), fg="white", bg=BG, width=12).grid(
+    tk.Label(board, text=f"±{margin:.0%}", font=("Arial", 20, "bold"), fg="white", bg=BG, width=12).grid(
         row=row, column=0, padx=10, pady=4, sticky="nsew")
 
 for col, (category, header) in enumerate(CATEGORIES.items(), start=1):
